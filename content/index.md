@@ -36,6 +36,7 @@ Premium plugins for Paper/Spigot servers.
 - **[uxmParkour](minecraft/plugins/uxmparkour/)** - Endless parkour generated in front of the player, with themes, difficulties and leaderboards
 - **[uxmPlayerHider](minecraft/plugins/uxmplayerhider/)** - A hotbar item and a command to show everybody, only the important players, or nobody
 - **[uxmPlots](minecraft/plugins/uxmplots/)** - Plot worlds for creative and building servers, with a gallery, contests, renting and protection
+- **[uxmPVPCore](minecraft/plugins/uxmpvpcore/)** - A modular PvP core: combat tag, safe zone barrier, ratings and ranks, battle logs, events and FFA
 - **[uxmQuests](minecraft/plugins/uxmquests/)** - Quests in any number of languages, dealt per player or shared, with a battle pass
 - **[uxmShop](minecraft/plugins/uxmshop/)** - A server shop from a catalogue and player shops, in one plugin
 - **[uxmSimpleClaims](minecraft/plugins/uxmsimpleclaims/)** - Chunk claims with roles, flags, sub areas with rent, a market, warps, taxes and time limits

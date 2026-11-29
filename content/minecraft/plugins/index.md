@@ -5,7 +5,7 @@ description: uxmClaims, uxmHelperNPC, uxmSpawners, uxmFarmer, uxmDiscordSync, ux
   uxmSupplyRush, uxmEssentials, uxmChat, uxmAuth, uxmPlots, uxmSimpleClaims, uxmJobs, uxmSkills, uxmCrates,
   uxmAuction, uxmShop, uxmQuests, uxmMinions, uxmCosmetics, uxmEnchants, uxmLevels, uxmBackup, uxmParkour,
   uxmKotl, uxmEasterEggs, uxmDailyRewards, uxmHubPvP, uxmLang, uxmMultiLobby, uxmMOTD, uxmJoinItems, uxmGlow,
-  uxmPlayerHider, uxmTeleportBow, uxmJumpPads, uxmHeads and uxmSkyblock.
+  uxmPlayerHider, uxmTeleportBow, uxmJumpPads, uxmHeads, uxmSkyblock and uxmPVPCore.
 icon: puzzle
 ---
 
@@ -51,3 +51,4 @@ icon: puzzle
 | [uxmJumpPads](uxmjumppads/) | Jump pads that throw a player where they point |
 | [uxmHeads](uxmheads/) | A player's face drawn in chat from their skin |
 | [uxmSkyblock](uxmskyblock/) | Skyblock with eleven game modes, island teams, a shared bank, upgrades, missions and leaderboards |
+| [uxmPVPCore](uxmpvpcore/) | A modular PvP core: combat tag, safe zone barrier, ratings and ranks, battle logs, events and FFA |
