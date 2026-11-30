@@ -28,6 +28,13 @@ Java draws no name tag over a player something rides, and name tag plugins such 
 as a text display riding the player. With `name-tags` on, such a player shows only the plugin's tag on Bedrock too,
 at Java's height. A player in a team of the server's keeps the team's own name tag setting.
 
+## Armour stand holograms
+
+Older hologram plugins write each line as the name of an invisible armour stand. The Bedrock client draws such a
+name a fifth of a block higher than Java does, so the Geyser extension lowers a stand that shows nothing but its name
+by that much: the lines stand where Java draws them. A stand that shows its body or its equipment, or rides or carries
+another entity, stays where Geyser puts it.
+
 ## Blank sidebar lines
 
 Bedrock drops a sidebar line that is empty and shows lines that read the same once. Each such line is sent with a
