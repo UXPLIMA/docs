@@ -5,7 +5,7 @@ description: Requirements, the three jars, optional plugins, the first start and
 icon: download
 ---
 
-uxmBedrock is three jars with uxmLib inside them. This manual describes uxmBedrock 0.1.0.
+uxmBedrock is three jars with uxmLib inside them. This manual describes uxmBedrock 1.0.0.
 
 ## Requirements
 
