@@ -30,8 +30,9 @@ which [text.conf](../config/text-conf.md) shares out:
 | `F1` to `F8` | Font pictures: emoji, icons, ranks, menu backgrounds |
 
 The slots live in the database, so every server of a network draws a colour with the same letters. A colour seen for
-the first time takes a slot and is drawn exactly from the next build; until then it shows in the nearest colour that
-already has a sheet, or the nearest of Bedrock's sixteen.
+the first time takes a slot and is drawn exactly from the player's next join. Until then a sheet in the same one of
+Bedrock's sixteen stands in; where there is none, the word is drawn whole in Bedrock's own letters in the nearest of
+its sixteen, because Bedrock does not tint a sheet's letters. A hologram takes the nearest colour that has a sheet.
 
 ## Switches and choices
 
