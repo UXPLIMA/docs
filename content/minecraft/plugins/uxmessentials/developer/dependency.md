@@ -16,11 +16,11 @@ the event classes, the front door and the value types with their javadoc.
 
 ```kotlin
 repositories {
-    maven("https://raw.githubusercontent.com/UXPLIMA/uxm-essentials/maven")
+    maven("https://repo.uxplima.com/repository/maven-releases/")
 }
 
 dependencies {
-    compileOnly("com.uxplima.uxmessentials:uxmessentials-bukkit-api:0.7.0")
+    compileOnly("com.uxplima.uxmessentials:uxmessentials-bukkit-api:0.15.0")
 }
 ```
 
@@ -30,11 +30,11 @@ dependencies {
 
 ```groovy
 repositories {
-    maven { url 'https://raw.githubusercontent.com/UXPLIMA/uxm-essentials/maven' }
+    maven { url 'https://repo.uxplima.com/repository/maven-releases/' }
 }
 
 dependencies {
-    compileOnly 'com.uxplima.uxmessentials:uxmessentials-bukkit-api:0.7.0'
+    compileOnly 'com.uxplima.uxmessentials:uxmessentials-bukkit-api:0.15.0'
 }
 ```
 
@@ -46,7 +46,7 @@ dependencies {
 <repositories>
     <repository>
         <id>uxplima</id>
-        <url>https://raw.githubusercontent.com/UXPLIMA/uxm-essentials/maven</url>
+        <url>https://repo.uxplima.com/repository/maven-releases/</url>
     </repository>
 </repositories>
 
@@ -54,7 +54,7 @@ dependencies {
     <dependency>
         <groupId>com.uxplima.uxmessentials</groupId>
         <artifactId>uxmessentials-bukkit-api</artifactId>
-        <version>0.7.0</version>
+        <version>0.15.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
@@ -63,12 +63,25 @@ dependencies {
 </Tab>
 </Tabs>
 
-`0.6.0` is the first release that carries the API, and `0.7.0` is the current one. Build against the version you target: `/uxmess version` prints
-what a server is running, and `UxmEssentialsApi.version()` gives you the same string at runtime.
+## Versions
 
-**Which versions are in the repository.** The repository carries the API from the first release that shipped it onward. Older versions of uxmEssentials
-have no artifact and no API classes inside the plugin jar, so a coordinate that resolves is also a promise that
-the classes are there at runtime.
+Build against the version your servers run: `/uxmess version` prints it, and `UxmEssentialsApi.version()` gives you
+the same string at runtime. The repository carries the API from 0.15.0 onward; every release publishes it under the
+same version as the plugin jar.
+
+| Rule | What it means for you |
+|---|---|
+| The API sits under `com.uxplima.uxmessentials.api` | Nothing outside that package is API, however public it looks |
+| A release that breaks compiled code says so | Its title on GitHub carries `!` and its notes name what changed |
+| Below 1.0.0, a minor release may break | Pin the version and read the notes before you move to a newer one |
+| A patch release only fixes | `0.15.0` to `0.15.1` adds nothing and needs no change in your code |
+| Additions come in a minor release | A new method or event is in its notes; nothing is removed for it |
+
+Both API artifacts are MIT, so a plugin under any licence may compile against them; the uxmEssentials plugin itself is
+GPL-3.0.
+
+Compile against the API rather than binding to it by reflection: a renamed method then fails your build instead of
+failing silently on a live server.
 
 `compileOnly` (Maven: `provided`) is the right scope, and the only correct one. The classes live inside the
 uxmEssentials plugin jar on the server; shading them into your own jar would give you a second copy of every event
@@ -118,12 +131,6 @@ dependencies:
 this API is null-safe or callback-based, there is nothing to gain from it and a support ticket to lose.
 
 </Callout>
-
-## A complete example
-
-The [sample consumer](https://github.com/UXPLIMA/uxm-essentials/tree/main/sample-consumer) in the repository is a
-small, compiling plugin that uses the front door, one veto listener and two notification listeners. It is built in CI
-against the published artifacts on every commit, so what it shows is what currently works.
 
 ## Next steps
 

@@ -175,11 +175,16 @@ real location with `Bukkit.getWorld(loc.world())`, which answers `null` for an u
 | `UxmPlayerUnmuteEvent` | a mute was lifted | subject |
 | `UxmPlayerJailEvent` | a player was jailed | `getJail()`, `getIssuer()`, `getReason()`, `getUntil()` |
 | `UxmPlayerUnjailEvent` | a player was released | subject |
-| `UxmPlayerTempbanEvent` | a player was temporarily banned | `getIssuer()`, `getReason()`, `getUntil()` |
+| `UxmPlayerTempbanEvent` | a player was banned, timed or permanent | `getIssuer()`, `getReason()`, `getUntil()`, `isPermanent()` |
+| `UxmPlayerUnbanEvent` | a ban was lifted by `/unban` or a staff rollback | subject |
 | `UxmIpBanEvent` | an address was banned | `getIp()`, `getTarget()`, `getUntil()`, `getIssuer()` |
 | `UxmAltDetectedEvent` | a join matched another account's address | `getIp()`, `getMatched()`, `isKicked()` |
 | `UxmJailLocationDefineEvent` | a jail was defined | `getJail()` |
 | `UxmJailLocationRemoveEvent` | a jail was removed | `getJail()` |
+
+`UxmPlayerTempbanEvent` keeps its name from when it covered timed bans only; a permanent ban fires it with
+`isPermanent()` true and a far-future `getUntil()`. A ban that runs out by itself fires nothing. Both ban events fire
+on the server where the command ran; another server of the network reads the ban through the Query API.
 
 `getIssuer()` returns a `UxmIssuer`, which is a name plus an optional UUID, because the console issues punishments
 too and it has no UUID.
