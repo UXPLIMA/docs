@@ -207,7 +207,7 @@ Every answer is about the present moment. A punishment that has run out is repor
 expired one, so a plugin enforcing something can act on the answer instead of interpreting it.
 
 `UxmSanction` carries who issued it, the reason, when it was issued and when it ends. A permanent punishment has no
-end; so does an online-only jail sentence, which counts down while the player is logged in and therefore has no
+end, and `isPermanent()` says so; so does an online-only jail sentence, which counts down while the player is logged in and therefore has no
 wall-clock expiry to publish.
 
 ## Presence
@@ -248,7 +248,7 @@ tab list, the join messages and the staff tools all ask, and asking it too keeps
 
 Each window is split into time at the keyboard and time away, and is anchored on the server's calendar day rather
 than a rolling twenty-four hours, so "today" resets at the server's midnight. `totalConnected()` adds the two if you
-want the simple number. A player nobody has sampled reads as zero rather than as absent.
+want the simple number. Every figure is a `java.time.Duration`: `toSeconds()` or `toMinutes()` gives the unit you store. A player nobody has sampled reads as zero rather than as absent.
 
 ## Player state
 
@@ -328,7 +328,8 @@ connected to.
 | `canRankUp(playerId)` | whether the rung above is within reach right now | yes |
 
 The ladder is parsed configuration held in memory, so it answers on the calling thread. A player who has never
-ranked up stands on the first rung: the answer is their standing, not an empty one.
+ranked up stands on the first rung: the answer is their standing, not an empty one. `standing.rank().id()` is the
+rank's configured id, the one `/rankup` and the operator's files use; it is the ladder rank, not a permission group.
 
 `canRankUp` is the one to read carefully. A rank requirement can name the player's inventory or a placeholder, so
 the check runs on the player's own thread and answers `false` for a player who is offline. That is the evaluator's
