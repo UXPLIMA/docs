@@ -77,6 +77,9 @@ same version as the plugin jar.
 | A patch release only fixes | `0.15.0` to `0.15.1` adds nothing and needs no change in your code |
 | Additions come in a minor release | A new method or event is in its notes; nothing is removed for it |
 
+Both API artifacts are MIT, so a plugin under any licence may compile against them; the uxmEssentials plugin itself is
+GPL-3.0.
+
 Compile against the API rather than binding to it by reflection: a renamed method then fails your build instead of
 failing silently on a live server.
 
