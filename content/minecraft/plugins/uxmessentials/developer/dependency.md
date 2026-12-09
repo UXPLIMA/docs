@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.uxplima.uxmessentials:uxmessentials-bukkit-api:0.14.5")
+    compileOnly("com.uxplima.uxmessentials:uxmessentials-bukkit-api:0.15.0")
 }
 ```
 
@@ -34,7 +34,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.uxplima.uxmessentials:uxmessentials-bukkit-api:0.14.5'
+    compileOnly 'com.uxplima.uxmessentials:uxmessentials-bukkit-api:0.15.0'
 }
 ```
 
@@ -54,7 +54,7 @@ dependencies {
     <dependency>
         <groupId>com.uxplima.uxmessentials</groupId>
         <artifactId>uxmessentials-bukkit-api</artifactId>
-        <version>0.14.5</version>
+        <version>0.15.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
@@ -66,7 +66,7 @@ dependencies {
 ## Versions
 
 Build against the version your servers run: `/uxmess version` prints it, and `UxmEssentialsApi.version()` gives you
-the same string at runtime. The repository carries the API from 0.14.5 onward; every release publishes it under the
+the same string at runtime. The repository carries the API from 0.15.0 onward; every release publishes it under the
 same version as the plugin jar.
 
 | Rule | What it means for you |
@@ -74,7 +74,7 @@ same version as the plugin jar.
 | The API sits under `com.uxplima.uxmessentials.api` | Nothing outside that package is API, however public it looks |
 | A release that breaks compiled code says so | Its title on GitHub carries `!` and its notes name what changed |
 | Below 1.0.0, a minor release may break | Pin the version and read the notes before you move to a newer one |
-| A patch release only fixes | `0.14.5` to `0.14.6` adds nothing and needs no change in your code |
+| A patch release only fixes | `0.15.0` to `0.15.1` adds nothing and needs no change in your code |
 | Additions come in a minor release | A new method or event is in its notes; nothing is removed for it |
 
 Compile against the API rather than binding to it by reflection: a renamed method then fails your build instead of
