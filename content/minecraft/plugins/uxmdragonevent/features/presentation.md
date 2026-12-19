@@ -1,19 +1,49 @@
 ---
 title: Presentation
-order: 139
-description: Sounds, titles, the second boss bar, messages and the commands run when an event starts and ends.
+order: 140
+description: Titles, sounds, the event boss bar, the End sky flashes and the commands run when an event starts and ends, set per event.
 icon: sparkles
 ---
 
-How the event announces itself, in `config.yml`.
+How an event looks and sounds is set in each event file, so a hardcore event can feel different from a relaxed one.
+The texts of the chat messages are shared by all events and are on [Messages](../config/messages.md).
 
 ## Who sees what
 
-| Moment | Sound and title go to | Message |
+| Moment | Title and sound go to | Chat message |
 |---|---|---|
-| `start` | Everyone online | `start` to everyone |
+| `start` | Everyone online | `start` to everyone, with the event's name and description |
 | `respawn`, when the dragon is reborn | Players in the event | None |
-| `end` | Everyone online | `end` to everyone, at every end |
+| `end` | Everyone online | The end messages to everyone, see [Concepts](../getting-started/concepts.md#how-an-event-ends) |
+
+## Titles
+
+```yaml
+titles:
+  start:
+    enable: true
+    title: '<gradient:#FFB547:#FF5E3A><bold>Dragon Event'
+    subtitle: '<#5CFFD6>Starting...'
+    fade-in: 1
+    stay: 3
+    fade-out: 1
+    actionbar: ""
+  end: ...
+  respawn:
+    enable: true
+    title: '<gradient:#FF7A00:#FF0055><bold>DRAGON REBORN!'
+    subtitle: '<#E5E9F0>You have to kill it <#5CFFD6><bold><times></bold> <#E5E9F0>more times!'
+```
+
+| Key | Effect |
+|---|---|
+| `enable` | `false` sends nothing for this moment |
+| `title`, `subtitle` | MiniMessage and placeholders |
+| `fade-in`, `stay`, `fade-out` | Seconds, decimals allowed such as `0.5` |
+| `actionbar` | Shown above the hotbar together with the title. Empty shows nothing |
+
+The `respawn` title takes `<times>`, the kills still needed. It is the moment a player who has never seen a
+rebirth learns how it works, so keep the count in the subtitle.
 
 ## Sounds
 
@@ -28,98 +58,65 @@ sounds:
   respawn: ...
 ```
 
-`sound` takes a Minecraft sound name in capitals, such as `ENTITY_ENDER_DRAGON_GROWL`. An unknown name
-is reported in the console and nothing plays.
+`sound` takes a sound name in capitals such as `ENTITY_ENDER_DRAGON_GROWL`, or a sound key such as
+`minecraft:entity.ender_dragon.growl`. Keys of resource pack sounds work too. An unknown name is reported in the
+console and nothing plays.
 
-The start sound reaches the whole server, so pick one that carries without becoming irritating three
-times a day.
+The start sound reaches the whole server, so pick one that carries without becoming irritating three times a day.
 
-## Titles
-
-```yaml
-titles:
-  start:
-    enable: true
-    title: '<#81e0f7><bold>Dragon Event'
-    subtitle: '<green>Starting...'
-    fade-in: 1
-    stay: 3
-    fade-out: 1
-    actionbar: ""
-```
-
-The times are in seconds. `actionbar` is shown above the hotbar together with the title; leave it
-empty to show nothing there.
-
-The `respawn` title takes `%times%`, the kills still needed:
-
-```yaml
-respawn:
-  title: '<aqua>DRAGON SUDDENLY REBORN!'
-  subtitle: '<yellow>You have to kill it <dark_aqua>%times% times <yellow>more!'
-```
-
-This is the moment a player who has never seen a rebirth learns how it works, so keep the count in
-the subtitle.
-
-## The second boss bar
+## The event boss bar
 
 ```yaml
 boss-bar:
-  enabled: false
-  name: "<#00E5FF>Total Rebirths: <#FF5555>%dragonevent_required_kills%♥ <#888888>| <#00E5FF>Remaining: <#FF5555>%dragonevent_rebirths%♥"
+  enabled: true
+  name: "<#D9505C><rebirth_hearts> <bold>Rebirths <rebirths></bold> <#4C566A>│ <#DDAA55>⌛ <bold><remaining_game></bold> <#4C566A>│ <#5CC7AC>☻ <bold><players></bold>"
   match-progress-to-dragon-health: true
-  color: RED
-  style: NOTCHED_6
+  color: BLUE
+  style: PROGRESS
   flags:
     - CREATE_WORLD_FOG
 ```
 
-A bar of your own, shown to players in the event, beside the vanilla dragon bar. With both on,
-players see two bars: set `dragon.boss-bar-visible: false` to keep only this one.
+A bar of the event, shown to players in the event, next to the dragon's own bar. The bundled one shows the lives
+left as hearts, the time left and the players in the event.
 
 | Key | Values |
 |---|---|
-| `name` | MiniMessage and placeholders, updated whenever the dragon is hit |
+| `name` | MiniMessage and placeholders, updated every second |
 | `match-progress-to-dragon-health` | `true` fills the bar with the dragon's health. `false` keeps it full |
 | `color` | `PINK`, `BLUE`, `RED`, `GREEN`, `YELLOW`, `PURPLE`, `WHITE` |
-| `style` | `SOLID`, `NOTCHED_6`, `NOTCHED_10`, `NOTCHED_12`, `NOTCHED_20` |
-| `flags` | `DARKEN_SCREEN`, `PLAY_BOSS_MUSIC`, `CREATE_WORLD_FOG` |
+| `style` | `PROGRESS`, `NOTCHED_6`, `NOTCHED_10`, `NOTCHED_12`, `NOTCHED_20` |
+| `flags` | `DARKEN_SCREEN` darkens the sky, `PLAY_BOSS_MUSIC` plays the dragon music, `CREATE_WORLD_FOG` adds fog |
 
-The notches are only decoration: they do not line up with rebirths or health. `SOLID` is the honest
-choice if that bothers you.
+With both bars on, players see two. Set `dragon.boss-bar-visible: false` to keep only this one, or
+`boss-bar.enabled: false` to keep only the dragon's. Shadow Swarm turns this bar to its `bar-color`, purple, while its minions are out.
 
-The flags are effects on the player's screen: `DARKEN_SCREEN` darkens the sky like a wither fight,
-`PLAY_BOSS_MUSIC` plays the dragon music, `CREATE_WORLD_FOG` adds fog. A flag the plugin does not
-know is reported once in the console.
-
-## Messages
-
-The `messages` block holds everything the plugin says, in MiniMessage. Every message accepts
-placeholders and `%player%`, and a message written as a list is sent as several lines.
-
-A message removed from the file shows its own name, such as `messages.not-active`, and the console
-names it once. Plugin updates add missing messages back.
-
-The `end` message is the one players read most closely: it is the leaderboard.
+## End flash
 
 ```yaml
-end:
-  - '<reset> <gold><bold>1st <yellow>%dragonevent_top_name_1% <gray>- <yellow>%dragonevent_top_damage_1%'
-  - '<reset> <gray><bold>2nd <white>%dragonevent_top_name_2% <gray>- <white>%dragonevent_top_damage_2%'
-  - '<reset> <#CD7F32><bold>3rd <white>%dragonevent_top_name_3% <gray>- <white>%dragonevent_top_damage_3%'
+end-flash:
+  mode: VANILLA
+  interval: 60
+  force-disable-all-fog: false
 ```
 
-It is sent at every end, also when time runs out (followed by `timed-out`) and when staff stop the
-event (followed by `force-stop`), so write it so that it reads correctly then too.
+Since Minecraft 26.1 the End sky flashes with light now and then. The event can change how often players in the
+event world see it:
 
-The shipped version also lists the prizes in plain text. That list does not read `rewards.yml`: when
-you change the rewards, change this message too.
+| `mode` | The sky |
+|---|---|
+| `VANILLA` | The game's own flashes, about one every 30 seconds |
+| `INTERVAL` | One flash every `interval` seconds |
+| `ALWAYS` | Lit for the whole event |
+| `OFF` | No flashes |
 
-The admin help, `no-arguments-admin`, ends with a link to the old wiki. Point it at these pages or
-remove the line.
+| | |
+|---|---|
+| Fog | The fog of a boss bar hides the flashes. Leave `CREATE_WORLD_FOG` out of `dragon.boss-bar-flags` and `boss-bar.flags`, or set `force-disable-all-fog: true` to drop it in `INTERVAL` and `ALWAYS` mode |
+| On 1.21.11 | The End has no flashes, the setting does nothing |
+| How it works | The plugin sets each player's own time in the event world, and puts it back when they leave. A plugin that sets player time, such as `/ptime`, gets in its way |
 
-## Commands on start and end
+## Start and end commands
 
 ```yaml
 commands:
@@ -129,5 +126,14 @@ commands:
     - ""
 ```
 
-Console commands, written without `/`, run when an event starts and every time one ends. Use them to
-trigger a broadcast plugin, a firework show, or a Discord bridge you already run.
+Console commands, written without `/`, run when this event starts and every time it ends, whatever the reason.
+Placeholders such as `<event>` work. Use them to trigger a broadcast plugin, a firework show, a hologram update or
+a Discord bridge you already run. A command that fails is reported in the console; the others still run.
+
+```yaml
+commands:
+  start:
+    - 'broadcast <event> has begun, go to spawn!'
+  end:
+    - 'hd reload'
+```

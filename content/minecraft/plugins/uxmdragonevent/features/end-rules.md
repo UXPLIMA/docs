@@ -1,21 +1,22 @@
 ---
 title: End rules
-order: 135
-description: The rules that decide what kind of fight happens in the event world, and the block and item blacklists.
+order: 136
+description: The rules in each event file that decide what kind of fight happens in the event world, who they cover and the ones worth thinking about.
 icon: scale
 ---
 
-While an event runs, the plugin changes how the event world behaves. Each rule is independent, and
-together they decide what kind of event you are running.
+While an event runs, the plugin changes how the event world behaves. The rules are in the `end-rules` section of
+each event file, so a hard event can allow what a relaxed one does not. Each rule is independent.
 
 ```yaml
 end-rules:
   disablePvP: true
-  disableDamage: true
+  disableDamage: false
   disableCrystalDamage: true
   keepInventory: true
   announceAdvancements: false
   showDeathMessages: false
+  immediateRespawn: true
   generateStructures: false
   disableDragonEgg: true
   disablePickups: false
@@ -33,87 +34,68 @@ end-rules:
 
 ## What the defaults mean
 
-The shipped settings make a **co-operative fight with no risk**: nobody can hurt anybody, nobody takes
-damage, and nobody loses items. Everyone is there to damage the dragon and climb the leaderboard.
-
-That removes every reason for the event to turn into an argument. A fight where players can kill each
-other for the last hit is a different event, and one to turn on deliberately.
+The bundled events make a **co-operative fight with a real risk**: players cannot hurt each other, but the dragon
+and its attacks can hurt and kill them. They keep their items when they die, so a death costs time and the entry
+price, not their gear.
 
 ## The rules
 
-| Rule | When `true` |
-|---|---|
-| `disablePvP` | Players cannot hurt each other, arrows and other projectiles included |
-| `disableDamage` | Players in the event world take no damage at all, from the dragon or anything else |
-| `disableCrystalDamage` | End crystal explosions do not hurt players |
-| `keepInventory` | Players keep their items when they die in the event |
-| `announceAdvancements` | Advancements are announced in chat. `false` hides them |
-| `showDeathMessages` | Death messages are shown. `false` hides them |
-| `generateStructures` | End cities generate in a generated event world. `false` keeps them out |
-| `disableDragonEgg` | No dragon egg appears when the dragon dies |
-| `disablePickups` | Players cannot pick items up |
-| `disableItemDrop` | Players cannot drop items |
-| `disableBlockBreak` | Players cannot break blocks |
-| `disableBrokenBlockDrops` | Blocks players break drop nothing |
-| `disableBlockPlace` | Players cannot place blocks or empty buckets |
-| `disableBreathPickup` | Players cannot use glass bottles, so dragon's breath cannot be collected |
-| `disablePotions` | Players cannot drink or throw potions |
-| `disableElytra` | Players cannot glide with an elytra |
-| `disableDragonDestroy` | The dragon does not break the blocks it flies through |
-| `disableCrystalDestroy` | End crystal explosions do not break blocks |
-| `disableEndermanGrief` | Endermen do not pick up or place blocks |
+| Rule | When `true` | Covers |
+|---|---|---|
+| `disablePvP` | Players cannot hurt each other, arrows and other projectiles included | Everyone in the event world |
+| `disableDamage` | Players take no damage at all: not from the dragon, attacks, falls or the void | Everyone in the event world |
+| `disableCrystalDamage` | End crystal explosions do not hurt players | Everyone in the event world |
+| `keepInventory` | Players keep their items and levels when they die | The event world |
+| `announceAdvancements` | Advancements are announced in chat. `false` hides them | The event world |
+| `showDeathMessages` | Death messages are shown. `false` hides them | The event world |
+| `immediateRespawn` | Players skip the death screen | The event world |
+| `generateStructures` | End cities generate in land the plugin generates. `false` keeps them out | The event world |
+| `disableDragonEgg` | No dragon egg forms | The event world |
+| `disablePickups` | Players cannot pick items up | Players in the event |
+| `disableItemDrop` | Players cannot drop items | Players in the event |
+| `disableBlockBreak` | Players cannot break blocks | Players in the event |
+| `disableBrokenBlockDrops` | Blocks players break drop nothing | Players in the event |
+| `disableBlockPlace` | Players cannot place blocks or empty any bucket | Players in the event |
+| `disableBreathPickup` | Players cannot use glass bottles, so dragon's breath cannot be collected | Players in the event |
+| `disablePotions` | Players cannot drink or throw potions | Players in the event |
+| `disableElytra` | Players cannot glide with an elytra | Players in the event |
+| `disableDragonDestroy` | The dragon does not break the blocks it flies through | The event world |
+| `disableCrystalDestroy` | End crystal explosions do not break blocks | The event world |
+| `disableEndermanGrief` | Endermen do not pick up or place blocks | The event world |
 
-`announceAdvancements`, `showDeathMessages` and `generateStructures` read the other way round from
-the `disable` rules: they are on when `true`. These three, and `keepInventory`, are applied when the
-plugin generates or copies the event world; a `type: VANILLA` world keeps its own game rules. See
-[Worlds](worlds.md#game-rules-in-the-event-world).
+`announceAdvancements`, `showDeathMessages`, `immediateRespawn` and `generateStructures` read the other way round
+from the `disable` rules: they are on when `true`.
 
-The rules about items, blocks, potions and gliding apply to players in the event. Staff in the event
-world without joining are not held to them.
+"Everyone in the event world" includes staff watching without joining. The rules apply only while an event runs, except `disableDragonEgg`, which also applies between events in the
+world the plugin uses for events.
+
+## In the server's own End
+
+An event with `custom-world.type: VANILLA` fights in your real End. The rules for players and the world above
+apply there while the event runs. The game rules (`keepInventory`, `announceAdvancements`, `showDeathMessages`,
+`immediateRespawn`) and `world-difficulty` are only set there with `apply-end-rules-to-vanilla-world: true` in
+`config.yml`, and they stay after the event. See [the server's own End](worlds.md#the-servers-own-end).
 
 ## Rules worth thinking about
 
-**`disableDragonEgg: true`.** Three events a day would put three eggs a day into the economy, and the
-egg stops being a trophy within a week. Give it as a first-place reward in `rewards.yml` instead, as
-the default rewards do.
-
-**`disableDamage: true`.** With this on, the dragon's `damage-modifier` does nothing. Turn it off
-before tuning damage, and keep `keepInventory: true` if dying should not cost players their gear.
-
-**Dying leaves the event.** A player who dies is out of the event and comes back through the
-entrance, paying again if `price-required-for-every-join` is on. With damage on, a death costs more
-than the items.
-
-**`disableBlockPlace`.** Left off, players build up to reach the dragon, which is part of the vanilla
-fight. If you only want to stop certain blocks, use `block-blacklist` instead.
-
-**`disableElytra: false`** gives anyone with an elytra the flight that is otherwise a permission. Set
-it to `true` unless your arena allows for that.
-
-**`disableDragonDestroy: false`** lets the dragon carve up the arena. Harmless in a world that is
-rebuilt before every event; not harmless in a `type: VANILLA` world, which is kept.
-
-## Block and item blacklists
-
-```yaml
-block-blacklist:
-  - "*_BED"
-  - "TNT"
-
-item-blacklist:
-  - "MACE"
-```
-
-| List | Effect on players in the event |
+| Rule | Think about |
 |---|---|
-| `block-blacklist` | These blocks cannot be placed, even with `disableBlockPlace: false`. `LAVA` and `WATER` also stop the buckets |
-| `item-blacklist` | These items cannot be used, and hitting with one in the main hand does nothing |
+| `disableDragonEgg: true` | Three events a day would put three eggs a day into the economy, and the egg stops being a trophy within a week. Give it as a first-place reward instead, as the bundled rewards do |
+| `disableDamage: true` | Nobody can die, so attacks become a show and the dragon's `damage-modifier` does nothing. Good for a relaxed event, not for the difficulty events |
+| `keepInventory: false` | A death drops everything in the End, often over the void. Players will leave their best gear at home, or not come at all |
+| `disablePvP: false` | Players can kill each other for a place in the ranking. A different event, turn it on deliberately |
+| `disableBlockPlace` | Left off, players build up to reach the dragon, which is part of the vanilla fight. To stop only some blocks, use the [block list](player-rules.md) instead |
+| `disableElytra: false` | Gives anyone with an elytra the flight that is otherwise a permission. Set it to `true` unless your arena allows for that |
+| `disableDragonDestroy: false` | Lets the dragon carve up the arena. Harmless in a world made new before every event; not harmless in a VANILLA event, whose End is kept |
+| `immediateRespawn: false` | Players see the death screen. With `rejoin-on-respawn: true` they come back after pressing respawn |
 
-Write material names in capitals. A `*` at the start or the end matches the rest of the name: `*_BED`
-covers every bed colour, `NETHERITE_*` every netherite item.
+Damage, dying and the void are also on [Joining and leaving](joining.md#death-and-the-void). Blocks, items and
+commands players may use are on [Blocks, items and commands](player-rules.md).
 
-Beds and TNT are blocked by default because both explode in the end. The mace is blocked because its
-damage grows with the distance fallen, and in a dragon fight that distance has no limit.
+<Callout type="note" title="Attacks follow these rules too">
 
-Blacklisting what breaks the fight is better than turning building off entirely: the list stays
-short, and the parts of the fight that work stay as they are.
+`disableDamage: true` keeps attacks from hurting anyone, and attacks never break blocks you protect with
+`block-protection-radius`. The block-changing attacks still change the arena with `disableBlockBreak: true`,
+because that rule is about players.
+
+</Callout>

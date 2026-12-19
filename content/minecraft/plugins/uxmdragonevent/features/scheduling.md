@@ -1,109 +1,147 @@
 ---
 title: Scheduling
 order: 132
-description: The weekly timetable, its timezone, the monthly cap, and telling players when the next event is.
+description: The weekly schedule with an event per entry, its timezone, the monthly limit, skipped starts and how players see the next event.
 icon: calendar-clock
 ---
 
-Events can run themselves on a weekly timetable.
+Events can start by themselves at fixed times. The schedule is in `config.yml` and shared by all events; each
+entry names the event it starts.
 
 ```yaml
 auto-start:
   enabled: true
   max-per-month: 100
   timezone: 'GMT+3'
-
-  days:
-    Sunday:
-      times: "01:15, 12:05, 20:00"
-    Monday:
-      times: "01:15, 12:05, 20:00"
+  vanilla-world-warning-minutes: [5, 1]
+  schedule:
+    - day: EVERYDAY
+      time: "01:15"
+      event: default-event
+    - day: EVERYDAY
+      time: "12:05"
+      event: default-event
+    - day: EVERYDAY
+      time: "20:00"
+      event: default-event
 ```
 
-| Key | Meaning |
+| Key | Effect |
 |---|---|
-| `enabled` | Whether the timetable runs at all |
-| `max-per-month` | The most events the timetable starts in one calendar month |
-| `timezone` | The timezone the times are written in |
-| `days.<Day>.times` | Start times for that day, separated by commas |
+| `enabled` | `false` turns every automatic start off. `/dragon start` still works |
+| `max-per-month` | The most automatic starts in one calendar month |
+| `timezone` | The timezone of the times below |
+| `vanilla-world-warning-minutes` | Minutes before the automatic start of a VANILLA event when players in that End are warned |
+| `schedule` | The list of starts |
 
-Days are the English names, `Sunday` to `Saturday`. A day you leave out, or leave empty, has no
-events. Times are on the 24-hour clock with two digits each: `09:00`, not `9:00`. A time the plugin
-cannot read is reported in the console, and the times after it on that day are skipped.
+## Schedule entries
 
-Changes take effect with `/dragon reload`.
+| Key | Takes | Example |
+|---|---|---|
+| `day` | One day, a list of days, or `EVERYDAY` | `FRIDAY`, `[SATURDAY, SUNDAY]`, `EVERYDAY` |
+| `time` | `"HH:mm"` or `"HH:mm:ss"`, 24 hour clock, in quotes | `"20:00"`, `"07:30:00"` |
+| `event` | A file name in `events/` without `.yml`. Without it: `default-event` | `event-hard` |
 
-## Timezone
+Day names are `MONDAY` to `SUNDAY`. An entry with an unknown day, a wrong time or an event that does not exist is
+skipped, and the console names it:
 
-`timezone` is the zone the times are written in, not the server's. It takes a region such as
-`Europe/Istanbul` or an offset such as `GMT+3`.
+```
+config.yml: auto-start.schedule[2]: unknown event 'event-hrad', the entry is skipped
+```
 
-Write it in your **players'** timezone, and prefer a region over an offset: a region follows daylight
-saving time, while a fixed offset puts every event an hour off for half the year. A name the plugin
-does not recognise counts as GMT, which shows up as every event starting hours early or late.
+### Examples
 
-## When a scheduled event does not start
+A normal event every evening and a hard one at the weekend:
+
+```yaml
+schedule:
+  - day: EVERYDAY
+    time: "20:00"
+    event: default-event
+  - day: [SATURDAY, SUNDAY]
+    time: "17:00"
+    event: event-hard
+```
+
+A different difficulty every weekday:
+
+```yaml
+schedule:
+  - day: MONDAY
+    time: "19:00"
+    event: event-easy
+  - day: WEDNESDAY
+    time: "19:00"
+    event: event-normal
+  - day: FRIDAY
+    time: "21:00"
+    event: event-hardcore
+```
+
+Only one event runs at a time: of two entries at the same time on the same day, only one starts.
+
+## The timezone
+
+```yaml
+auto-start:
+  timezone: 'Europe/Berlin'
+```
+
+Takes a region name such as `Europe/Istanbul` or `America/New_York`, or an offset such as `GMT+3` or `UTC`.
+Region names follow summer time, offsets do not.
+
+<Callout type="warning" title="The bundled timezone is GMT+3">
+
+Unless you change it, every time in the schedule is read as GMT+3. A server in Europe or America then starts its
+events hours early or late. An empty or invalid value uses the server's own timezone, with a console warning for
+an invalid one.
+
+</Callout>
+
+## When a start does not happen
 
 | Situation | What happens |
 |---|---|
-| An event is already running at that time | That start is skipped |
-| The server is off at that time | That start is skipped. Missed starts are not made up later |
-| `max-per-month` is reached | No more scheduled events until the first day of the next month |
-| No lobby spawn is set | Staff online are told `spawn-not-set`, and the start is skipped |
+| Another event runs or is starting | The start is skipped with a console warning. It does not wait |
+| The event could not start, for example no lobby spawn | Console warning. It does not count toward `max-per-month` |
+| The server was off or frozen at the time | A start more than one minute late is skipped. Missed starts are not made up |
+| `max-per-month` is reached | No more automatic starts until the first day of next month |
 
-## max-per-month
+Only starts that really started an event count toward `max-per-month`. The count and the last start are kept in
+`autostart_data.yml`, so they survive restarts. Events started with `/dragon start` never count.
 
-A ceiling on scheduled starts in a calendar month, counted in `timezone`. Three events a day is about
-93 a month, so the default of 100 lets the full timetable run with a little room.
+## Telling players when
 
-Treat it as a safety net rather than part of the timetable: set it comfortably above what `days`
-asks for. Events started with `/dragon start` are not counted.
+| Placeholder | Shows |
+|---|---|
+| `%dragonevent_remaining%` | Time until the next automatic start, such as `2 hours 15 minutes 4 seconds` |
+| `%dragonevent_next%` | Date and time of the next start, such as `24/12 20:00` |
+| `%dragonevent_next_event%` | The `display-name` of the event that starts next |
+| `%dragonevent_last%` | Date and time of the last automatic start |
+| `%dragonevent_status%` | Between events: the next event and the time to it, in one block for a hologram |
 
-## What players see
-
-```
-%dragonevent_remaining%   time until the next scheduled event
-%dragonevent_next%        when it starts
-%dragonevent_last%        when the last scheduled event started
-```
-
-Formatted with:
+When nothing is planned they show `none`, the `empty` message. The formats are in `config.yml`:
 
 ```yaml
 settings:
-  remaining-time-format: '%days% days %hours% hours %minutes% minutes %seconds% seconds'
+  remaining-time-format: '<days> days <hours> hours <minutes> minutes <seconds> seconds'
   next-event-time-format: 'dd/MM HH:mm'
 ```
 
-`remaining-time-format` uses `%days%`, `%hours%`, `%minutes%` and `%seconds%`.
-`next-event-time-format` is a Java date pattern: `dd/MM HH:mm` gives `28/10 20:00`.
+In `remaining-time-format` a unit that is `0` is left out together with the text after it. Hours, minutes and
+seconds are what is left after the larger units: without `<days>`, a start 26 hours away reads `2 hours`, so keep
+`<days>` in the format. `next-event-time-format` is a Java date pattern: `HH:mm` for the
+time only, `EEEE HH:mm` for the weekday and time.
 
-Put `%dragonevent_remaining%` on a scoreboard or a hologram at spawn: a timetable only draws players
-if they know when the next event is.
+## Discord countdown
 
-## Announcing ahead of time
+With the Discord bot on, the `timer` message is posted before each automatic start, at the minutes in
+`notify-times` of `discord.yml` (30, 15, 5 and 1 by default). It is not posted while an event runs, and events
+started by hand get none. See [Discord announcements](discord.md).
 
-With [Discord announcements](discord.md) on, the bot posts a countdown before each scheduled event,
-at the minutes listed in `notify-times` in `discord.yml`. Events started with `/dragon start` get no
-countdown, only the start message.
+## VANILLA events
 
-## Event length
-
-```yaml
-settings:
-  dragon-event-time: 15
-```
-
-Minutes. When the time runs out with the dragon still alive, the event ends with `timed-out`: no
-rewards, and everyone in it gets a loss.
-
-Fifteen minutes with two rebirths is a sensible start. Watch the first few real events: if the
-dragon dies with ten minutes to spare, raise its health rather than shortening the timer, and if
-players are still fighting when time runs out, the health is too high for your attendance. See
-[The dragon](the-dragon.md#health).
-
-## Running without a timetable
-
-`auto-start.enabled: false` leaves `/dragon start` as the only way to run an event, which is the
-right setting while you are still tuning the fight. The schedule placeholders are empty while it is
-off.
+An event that uses the server's own End (`custom-world.type: VANILLA`) sends everyone in that End to the lobby
+spawn when it starts. Before an automatic start of such an event, players in that End are told
+`vanilla-world-event-soon` at the minutes in `vanilla-world-warning-minutes`. See
+[the server's own End](worlds.md#the-servers-own-end).
