@@ -16,7 +16,7 @@ icon: puzzle
 | [uxmSpawners](uxmspawners/) | Spawners that store what they produce, upgrade, stack boosts and sell from a menu |
 | [uxmFarmer](uxmfarmer/) | A hired farmhand NPC that harvests, kills, collects XP and sells, with per-product levels |
 | [uxmDiscordSync](uxmdiscordsync/) | Account linking, rank sync, chat bridge, Discord-side 2FA and level rewards |
-| [uxmDragonEvent](uxmdragonevent/) | A scheduled Ender Dragon fight with rebirths, damage leaderboards and rewards |
+| [uxmDragonEvent](uxmdragonevent/) | Scheduled Ender Dragon events with special attacks, rebirths, damage leaderboards and rewards |
 | [uxmBlacksmith](uxmblacksmith/) | Time-gated crafting with burn risk, trade slots, boosts, levels, masteries and a perk tree |
 | [uxmBuilders](uxmbuilders/) | Schematics a player buys and an NPC crew builds block by block, with a live preview |
 | [uxmSupplyRush](uxmsupplyrush/) | Timed item tournaments: players deposit items for points and the top contributors win rewards |

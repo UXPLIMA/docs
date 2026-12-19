@@ -47,7 +47,7 @@ Premium plugins for Paper/Spigot servers.
 - **[uxmSpawners](minecraft/plugins/uxmspawners/)** - Spawners that store what they produce, upgrade, stack boosts & sell from a menu
 - **[uxmFarmer](minecraft/plugins/uxmfarmer/)** - A hired farmhand NPC that harvests, kills, collects XP & sells, with per-product levels
 - **[uxmDiscordSync](minecraft/plugins/uxmdiscordsync/)** - Account linking, rank sync, chat bridge, Discord-side 2FA & level rewards
-- **[uxmDragonEvent](minecraft/plugins/uxmdragonevent/)** - A scheduled Ender Dragon fight with rebirths, damage leaderboards & rewards
+- **[uxmDragonEvent](minecraft/plugins/uxmdragonevent/)** - Scheduled Ender Dragon events with special attacks, rebirths, damage leaderboards & rewards
 - **[uxmBlacksmith](minecraft/plugins/uxmblacksmith/)** - Time-gated crafting with burn risk, trade slots, boosts, levels, masteries & a perk tree
 - **[uxmSupplyRush](minecraft/plugins/uxmsupplyrush/)** - Timed item tournaments where players deposit items for points and the top contributors win rewards
 
