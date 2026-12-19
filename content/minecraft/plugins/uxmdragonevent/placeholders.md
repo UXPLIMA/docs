@@ -1,97 +1,135 @@
 ---
 title: Placeholders
-order: 160
-description: The running event, both leaderboards and the schedule, as PlaceholderAPI placeholders.
+order: 180
+description: The running event, its attacks, the live damage ranking, the all-time leaderboards and the schedule, and how to write each one where.
 icon: braces
 ---
 
-The PlaceholderAPI expansion is built in and registers as `dragonevent`, so every placeholder is
-written `%dragonevent_...%`. Names are not case sensitive.
+## Two ways to write them
 
-## The running event
+Every placeholder below can be written two ways, depending on where you use it:
 
-| Placeholder | Returns | With no event running |
+| Where | How | Example |
 |---|---|---|
-| `%dragonevent_remaining_game%` | Time left, formatted by `ingame-remaining-time-format` | `0m` |
-| `%dragonevent_current_health%` | The dragon's health, up to two decimals | Empty |
-| `%dragonevent_rebirths%` | Kills still needed to end the event, the current dragon included | Empty |
-| `%dragonevent_required_kills%` | Kills needed in total | The configured `required-kills` |
-| `%dragonevent_players%` | Players in the event | `0` |
-| `%dragonevent_health%` | Same as `rebirths`, kept for older setups | `0` |
+| The plugin's own files: messages, event files, attack files, `discord.yml`, the dragon's name, the boss bar, reward lines | `<name>` | `<current_health>` |
+| Any other plugin: scoreboards, holograms, tab lists, chat | `%dragonevent_name%`, through PlaceholderAPI | `%dragonevent_current_health%` |
 
-`remaining_game` shows whole minutes, `14m` with 14 minutes and some seconds left, and switches to
-seconds in the last minute.
+The `<name>` form needs no other plugin. The `%dragonevent_name%` form needs PlaceholderAPI, which registers the
+plugin's expansion by itself.
 
-`current_health` shows `200` in the moment between the event starting and the dragon appearing,
-whatever its real health will be.
+Inside the plugin's own files, `%...%` is left for PlaceholderAPI, so placeholders of other plugins work there
+too. At every start the plugin rewrites `%dragonevent_name%` to `<name>` inside its own files, and
+`%player_name%` to `<player>` inside event files. Scoreboards and holograms of other plugins keep using
+`%dragonevent_name%`.
 
-<Callout type="note" title="health is not the dragon's health">
+Other plugins get coloured values with `&` colour codes. Hex colours become the nearest of the 16 chat colours,
+and the receiving plugin must translate `&` codes, as most scoreboard and hologram plugins do.
 
-`%dragonevent_health%` returns the kills still needed, like `rebirths`. For the dragon's hit points,
-use `%dragonevent_current_health%`.
+## The event
 
-</Callout>
+| Placeholder | Value while an event runs | Value between events |
+|---|---|---|
+| `event` | The running event's `display-name` | The `display-name` of `default-event` |
+| `description` | The running event's `description` | Empty |
+| `status` | The `status-active` message | The `status-idle` message |
+| `remaining_game` | Time left in the event, as `9:41` or `1:02:05` | `0:00` |
+| `current_health` | The dragon's health right now, such as `1847.5` | The `dragon.health` of `default-event` |
+| `health` | The same as `current_health` | The same as `current_health` |
+| `rebirths` | The dragon's lives left, this one included | Empty |
+| `rebirth_hearts` | One heart for every life left, such as `❣❣` | Empty |
+| `required_kills` | How many lives the dragon started with | The `required-kills` of `default-event` |
+| `players` | Players in the event, those waiting to respawn included | `0` |
 
-On a scoreboard that is always visible, plan for the empty values: show the event lines only while
-an event runs, or use a placeholder that has a value either way.
+`status` is the one to put on a hologram at spawn: between events it shows the next event and the time to it,
+during an event its name, the time left, the players and the description. Its two looks are messages in
+`messages.yml`, `status-active` and `status-idle`; see [Messages](config/messages.md).
 
-## The event leaderboard
+`rebirths` counts down: with `required-kills: 2` it is `2` during the first life and `1` during the last.
 
-```
-%dragonevent_top_name_<place>%
-%dragonevent_top_damage_<place>%
-```
+## Attacks
 
-Damage in the running event, places counting from 1, with no upper limit. An empty place, or any
-place with no event running, returns the `leaderboard-empty-entry` message. See
-[Leaderboards](features/leaderboards.md#the-event-leaderboard).
+Each attack has two names: `name`, plain text such as `Void Beam`, and `display-name`, coloured MiniMessage for
+scoreboards. Placeholders ending in `_display` give the coloured one.
 
-## All-time leaderboards
-
-```
-%dragonevent_leaderboard_<board>_<field>_<place>%
-```
-
-| Part | Values |
+| Placeholder | Value |
 |---|---|
-| `<board>` | `damage`, `kill`, `win` |
-| `<field>` | `name`, `value` |
-| `<place>` | 1 upward |
+| `current_attack`, `current_attack_display` | The attack running now. Empty between attacks |
+| `current_attack_remaining` | Seconds left of the running attack, warning included. Empty between attacks |
+| `last_attack`, `last_attack_display` | The attack that ran last |
+| `next_attacks`, `next_attacks_display` | The next attacks the event has lined up, up to three, separated by commas |
+| `next_attack_1` to `next_attack_3`, and the same with `_display` | One of the next attacks |
+
+All of them are empty between events and in an event without attacks. The next attacks are a forecast: a
+timeline step that becomes due, the dragon losing a life or a forced attack can change them. See
+[Timeline and pool](attacks/timeline-and-pool.md).
+
+## The damage ranking of the running event
+
+| Placeholder | Value |
+|---|---|
+| `top_name_1`, `top_name_2`, ... | The player at that place, by damage dealt in this event |
+| `top_damage_1`, `top_damage_2`, ... | Their damage, such as `512.75` |
+
+Any place number works. A place nobody holds, and every place between events, shows the
+`leaderboard-empty-entry` message, a grey dash by default. The ranking is updated every second.
+
+The end messages use `<top_name_1>` to `<top_name_10>` and `<top_damage_1>` to `<top_damage_10>` to show the
+final ranking.
+
+## The all-time leaderboards
 
 ```
-%dragonevent_leaderboard_damage_name_1%
-%dragonevent_leaderboard_damage_value_1%
-%dragonevent_leaderboard_kill_name_5%
-%dragonevent_leaderboard_win_value_2%
+leaderboard_<board>_<name|value>_<place>
 ```
 
-Updated every 10 minutes, or with `/dragon save` and `/dragon refresh`. See
-[Leaderboards](features/leaderboards.md#when-they-update).
+| Board | Ranks players by |
+|---|---|
+| `damage` | All damage ever dealt to event dragons |
+| `kill` | Killing blows, one for every life of a dragon |
+| `win` | Events they were in when the dragon died for the last time |
+
+| Example | Value |
+|---|---|
+| `leaderboard_damage_name_1` | The name of the player with the most damage |
+| `leaderboard_damage_value_1` | Their damage, with up to two decimals |
+| `leaderboard_kill_name_3` | Third place by killing blows |
+| `leaderboard_win_value_10` | The wins of tenth place, as a whole number |
+
+An empty place shows `leaderboard-empty-entry`. The boards are rebuilt on start, after every event, on reload
+and with `/dragon refresh`. See [Statistics and leaderboards](features/leaderboards.md).
 
 ## The schedule
 
-| Placeholder | Returns |
+| Placeholder | Value |
 |---|---|
-| `%dragonevent_remaining%` | Time until the next scheduled event, formatted by `remaining-time-format`. `N/A` while no next event is known |
-| `%dragonevent_next%` | When the next scheduled event starts, formatted by `next-event-time-format` |
-| `%dragonevent_last%` | When the last scheduled event started. Shows a date in 1970 until the first one has run |
+| `remaining` | Time until the next automatic start, in `settings.remaining-time-format` |
+| `next` | The date and time of the next automatic start, in `settings.next-event-time-format` |
+| `next_event` | The `display-name` of the event that starts next |
+| `last` | The date and time of the last automatic start that really started an event |
 
-All three need `auto-start.enabled: true` and return an empty value without it. Times are shown in
-`auto-start.timezone`. An event started with `/dragon start` does not change `last`.
-
-## Where to use them
-
-The plugin reads placeholders in its own texts: the dragon's name, the boss bar, the messages, the
-titles, the rewards and the Discord messages all accept them.
+When nothing is planned (the schedule is off, empty, or the month's limit is reached) these show the `empty`
+message, `none` by default. Events started with `/dragon start` are not part of the schedule.
 
 ```yaml
-dragon:
-  name: "<#00E5FF>Dragon Health: <#FF5555>%dragonevent_current_health%♥"
-
-boss-bar:
-  name: "Remaining Rebirths: %dragonevent_rebirths%"
+settings:
+  remaining-time-format: '<days> days <hours> hours <minutes> minutes <seconds> seconds'
+  next-event-time-format: 'dd/MM HH:mm'
 ```
 
-Outside the plugin, they work anywhere PlaceholderAPI reaches. `%dragonevent_remaining%` on a spawn
-hologram or a scoreboard is the most useful one: an event nobody knows is coming is an event nobody
-attends.
+In `remaining-time-format`, a unit that is `0` is left out together with the text after it, up to the next
+unit: 2 hours and 5 seconds read `2 hours 5 seconds`. Hours, minutes and seconds are what is left after the
+larger units, so keep `<days>` in the format: without it, 26 hours read `2 hours`. `next-event-time-format` is a Java date pattern: `dd/MM
+HH:mm` gives `24/12 20:00`, `EEEE HH:mm` gives `Thursday 20:00`. Both use the timezone of `auto-start.timezone`.
+See [Scheduling](features/scheduling.md).
+
+## Placeholders only some texts have
+
+| Text | Extra placeholders |
+|---|---|
+| Reward lines | `<player>`, the player who gets the reward |
+| `titles.respawn` | `<times>`, the lives the dragon has left |
+| The `start` message | `<event>` and `<description>` |
+| Attack `message` and `title` | `<target>`, `<target_count>`, `<attack>` |
+| Attack reactions (`penalty`, `on-break`, `after-swap`) | `<player>`, `<attack>` |
+| `COMMAND` attacks | `<target>`, `<target_x>`, `<target_y>`, `<target_z>`, `<dragon_x>`, `<dragon_y>`, `<dragon_z>`, `<world>` |
+| The Discord `timer` embed | `<event>` and `<timestamp>` |

@@ -1,59 +1,63 @@
 ---
-title: settings
-order: 151
-description: The settings block of config.yml in full, with a pointer to the page for each part.
+title: Settings
+order: 171
+description: config.yml in full, key by key, with what each setting does and the page that explains it in depth.
 icon: sliders-horizontal
 ---
 
-The `settings` block of `config.yml`, in full.
+`config.yml` holds what all events share. Everything about a single event is in its
+[event file](../events/event-file.md).
 
-## Timing and formats
+## Top of the file
 
 ```yaml
-settings:
-  dragon-event-time: 15
-  remaining-time-format: '%days% days %hours% hours %minutes% minutes %seconds% seconds'
-  next-event-time-format: 'dd/MM HH:mm'
-  ingame-remaining-time-format:
-    minutes: "%minutes%m"
-    seconds: "%seconds%s"
+config-version: "3.0.0"
+language: en
+license-key: ""
 ```
 
-| Key | Meaning |
+| Key | What it does |
 |---|---|
-| `dragon-event-time` | Event length in minutes |
-| `remaining-time-format` | `%dragonevent_remaining%`, the time until the next scheduled event |
-| `next-event-time-format` | `%dragonevent_next%` and `%dragonevent_last%`. A Java date pattern: `dd/MM HH:mm` gives `28/10 20:00` |
-| `ingame-remaining-time-format` | `%dragonevent_remaining_game%`, the time left in the running event |
+| `config-version` | Written by the plugin, tells it which keys to add on an update. Leave it alone |
+| `language` | The language of every message: `en`, `tr`, `es`, `pt_br`, `de`, `fr`, `ru` or `pl`. Anything else uses `en`. See [Messages](messages.md) |
+| `license-key` | The key from your UXPLIMA purchase |
 
-The time left in the event is shown in whole minutes until less than a minute remains; then it
-switches to seconds.
+## auto-start
 
-## Joining
+```yaml
+auto-start:
+  enabled: true
+  max-per-month: 100
+  timezone: 'GMT+3'
+  vanilla-world-warning-minutes: [5, 1]
+  schedule:
+    - day: EVERYDAY
+      time: "20:00"
+      event: default-event
+```
+
+| Key | What it does |
+|---|---|
+| `enabled` | `false` turns automatic starts off |
+| `max-per-month` | The most automatic starts in one calendar month |
+| `timezone` | The timezone of the schedule, such as `Europe/Istanbul` or `GMT+3`. Empty or invalid uses the server's |
+| `vanilla-world-warning-minutes` | Minutes before the automatic start of a VANILLA event when players in that End are warned |
+| `schedule` | The starts: `day`, `time` and `event` per entry |
+
+See [Scheduling](../features/scheduling.md).
+
+## settings
 
 ```yaml
 settings:
+  remaining-time-format: '<days> days <hours> hours <minutes> minutes <seconds> seconds'
+  next-event-time-format: 'dd/MM HH:mm'
+  apply-end-rules-to-vanilla-world: true
+  same-ip-limit: 0
+  save-delay: 10
   join-command:
     enabled: false
     require-permission: true
-  permission-required: false
-  price-required: true
-  event-price: 500
-  price-required-for-every-join: true
-  keep-stats-on-leave: true
-  auto-join-after-leaving: true
-  same-ip-limit: 0
-  auto-flight: false
-```
-
-See [Joining](../features/joining.md).
-
-## The entrance
-
-```yaml
-settings:
-  lobby-world-name: world
-  worldguard-region-name: dragonportal
   end-portals:
     all-end-portals-leads-to-event: false
     include-all-worlds: false
@@ -63,41 +67,100 @@ settings:
     portal-behavior-when-event-is-inactive: REGION_CHECK
     accepted-portal-types:
       - END_PORTAL
+  end-world-name: 'world_the_end'
+  lobby-world-name: world
+  worldguard-region-name: dragonportal
 ```
 
-See [Setting up the event](../getting-started/setup.md#3-the-entrance).
+| Key | What it does | More |
+|---|---|---|
+| `remaining-time-format` | `%dragonevent_remaining%`, the time to the next automatic start. A unit that is 0 is left out with the text after it | [Scheduling](../features/scheduling.md#telling-players-when) |
+| `next-event-time-format` | `%dragonevent_next%` and `%dragonevent_last%`, a Java date pattern | Same |
+| `apply-end-rules-to-vanilla-world` | VANILLA events set their game rules and difficulty on the server's End at the start | [Worlds](../features/worlds.md#the-servers-own-end) |
+| `same-ip-limit` | Most players from one address in an event at once. `0` is no limit | [Joining](../features/joining.md#same-ip-limit) |
+| `save-delay` | Seconds between a change of statistics or spawns and writing it to disk. Changes in that time are written together. `0` writes at once | [Data files](data-files.md) |
+| `join-command.enabled` | Turns `/dragon join` on | [Setup](../getting-started/setup.md#the-command) |
+| `join-command.require-permission` | `/dragon join` needs `dragonevent.joincommand` | Same |
+| `end-portals.*` | End portals as the entrance | [Setup](../getting-started/setup.md#end-portals) |
+| `end-world-name` | The server's End that VANILLA events use. It must be a loaded End | [Worlds](../features/worlds.md#the-servers-own-end) |
+| `lobby-world-name` | The world holding the WorldGuard region | [Setup](../getting-started/setup.md#a-region-at-spawn-worldguard) |
+| `worldguard-region-name` | The region players walk into to join | Same |
 
-## The event world
+## cooldowns
 
 ```yaml
-settings:
-  event-world-name: 'dragonevent_end'
-  spawn-type: PLATFORM
-  delete-end-crystals: true
+cooldowns:
+  join: 5
+  leave: 5
 ```
 
-See [Worlds and the border](../features/worlds.md).
+Seconds a player waits between two `/dragon join`, or two `/dragon leave`. `0` turns the cooldown off.
+`dragonevent.cooldown.bypass` skips it. See [Commands](../commands.md).
 
-## Top of the file
+## Global rules
 
 ```yaml
-config-version: "2.6.3"
-license-key: ""
+block-blacklist:
+  list-type: BLACKLIST
+  list:
+    - "*_BED"
+    - "TNT"
+
+item-blacklist:
+  list-type: BLACKLIST
+  list:
+    - "MACE"
+
+command-blocking:
+  disable-all-commands: true
+  block-namespaced-commands: true
+  list-type: WHITELIST
+  list:
+    - "/example"
 ```
 
-`config-version` is written by the plugin and tells it which settings to add on an update: leave it
-alone. `license-key` is the key from your UXPLIMA purchase.
+What players in any event may place, use and type. Each event can add its own rules or drop these. By default
+every command but `/dragon` is refused. See [Blocks, items and commands](../features/player-rules.md).
 
-## Debug output
+## Debug
 
-When something does not work and the console says nothing, add these two lines to the top of
-`config.yml` and run `/dragon reload`:
+```yaml
+debug: false
+debug-categories:
+  - NONE
+ignore: []
+target-ids: []
+```
+
+Debug messages explain what the plugin does and why, step by step. Turn them on when something does not work and
+the console says nothing, and off again when you are done: they are many.
+
+| Key | What it does |
+|---|---|
+| `debug` | Turns debug messages on |
+| `debug-categories` | Which parts report. `ALL`, or a list of the ones below. A misspelled name makes `config.yml` unreadable |
+| `ignore` | Messages never shown, by their name, such as `ATTACK_STARTED`. A misspelled name makes `config.yml` unreadable |
+| `target-ids` | Player UUIDs. When set, only messages about those players are shown, plus the ones about no player |
+
+| Category | Reports |
+|---|---|
+| `EVENT` | Starts, ends, the dragon, lives |
+| `JOIN` | Every check on the way in and why it failed, leaving, coming back |
+| `PORTAL` | Portals and the region: why a portal did or did not lead to the event |
+| `ATTACK` | Why an attack did or did not run |
+| `REWARD` | Each reward given, its commands, placeholders that were not filled, players who were offline |
+| `RULES` | Blocks, items and commands refused, and for whom |
+| `AUTO_START` | The schedule: what is planned, what started, what was skipped |
+| `DISCORD` | The bot: logging in, the channel, each message sent or refused |
+| `PERFORMANCE` | The cost of Ground Collapse's crack effects |
+
+The messages go to the console and to players with `dragonevent.seedebugs`.
 
 ```yaml
 debug: true
-debug-to-ops: false
+debug-categories:
+  - JOIN
+  - PORTAL
 ```
 
-`debug` writes what the plugin is doing to the console, including every Discord error.
-`debug-to-ops: true` sends the same lines to operators in game. Remove both when you are done; the
-next plugin update removes them anyway.
+Run `/dragon reload` after changing these.
