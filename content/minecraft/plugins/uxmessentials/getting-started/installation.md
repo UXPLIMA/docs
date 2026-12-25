@@ -49,6 +49,9 @@ back to its default. See [Core Concepts](concepts.md).
 | `/uxmess doctor` | Health checks: database, economy provider, soft-depends, threading, data integrity |
 | `/uxmess help` | The admin subcommands |
 
+Both `doctor` and `reload` answer in the reader's language. Their lines are under `admin.doctor` and `admin.reload` in
+the [language files](../config/messages.md). On the console a `Result:` line follows, for scripts to read.
+
 The admin root is `/uxmess`, with the aliases `/uxmessentials` and `/uxe`. A clean `/uxmess doctor` means the
 install is done.
 

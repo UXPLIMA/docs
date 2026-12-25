@@ -12,7 +12,8 @@ icon: list
 | `/island` | `/is` | Every player; `/is` with no word opens the [island menu](../menus/island.md#island-menu), or the [start window](../menus/island.md#start-an-island) for a player with no island |
 | `/isadmin` | | Operators: the verbs of the game modes, loot and leaderboard displays, each behind its own node |
 
-`/is help [page]` lists the words the reader may use, ten to a page.
+`/is help [page]` lists the words the reader may use, `help.page-size` in
+[commands.conf](../config/commands-conf.md) to a page (7 as shipped).
 
 ## Who may use a word
 

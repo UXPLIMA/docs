@@ -32,6 +32,12 @@ A name another branch already answers to is refused with a warning in the consol
 
 The file is `plugins/uxmSkyblock/commands.conf`. Every default below is the shipped value.
 
+## `help`
+
+| Key | Default | What it does |
+|---|---|---|
+| `page-size` | `7` | Commands on one page of `/is help`, 1 to 50 |
+
 ## `commands.island`
 
 | Key | Default | What it does |
