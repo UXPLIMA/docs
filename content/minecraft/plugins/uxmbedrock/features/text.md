@@ -8,7 +8,7 @@ icon: type
 | Switch | What changes |
 |---|---|
 | `exact-colours` | A colour Bedrock does not have is drawn with letters from a sheet for that colour, in white so the client does not tint them. Gradients use the same sheets |
-| `java-font` | The pack replaces Bedrock's font with Java's, so accents, small capitals and symbols look as on Java |
+| `java-font` | Every letter of Java's font is drawn from the pack, in any colour, so letters, accents, small capitals and symbols look as on Java |
 | `faces` | `<head:Name>` draws the player's face. A face seen for the first time shows Steve until the next build |
 | `emoji` | The pictures of other plugins' fonts (emoji, icons, ranks) are drawn. A picture the pack does not hold is left out, rather than showing a box |
 | `tap-words` | In item lore the word for click becomes the word for tap for a touch player and press for a controller player |
@@ -29,6 +29,11 @@ coin, the four pointed star, most arrows and dingbats). Unifont draws in half un
 be, so these symbols are not painted: they show at Java's size with all their lines, in the nearest of Bedrock's
 sixteen colours. A line holding a letter the pack has no glyph for is drawn whole in Bedrock's own font, which is why
 the pack holds them all.
+
+Bedrock 1.26 draws its own letters with a smooth font on most screens, whatever the pack holds, so with `java-font` on
+every letter of Java's font is drawn from a colour sheet, in one of Bedrock's sixteen colours as well as in an exact
+one. A colour or letter new to the pack shows in Bedrock's font until the player's next join, as a new exact colour
+does. The sheets of the colours a server uses fill once and stay.
 
 Bedrock has no pages past the first plane, so Java's pictographs from `U+1F000` to `U+1FBFF` (the bow, the dagger,
 the shield and the other emoji Java draws) are drawn on the pages of `U+3400` to `U+3FFF`, and a Bedrock player is
