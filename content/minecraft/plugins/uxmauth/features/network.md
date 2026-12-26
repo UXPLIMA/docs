@@ -24,6 +24,10 @@ signature, so a player who reaches it some other way is asked for the password a
 
 Leave `network.enabled` off on a server that stands alone.
 
+ViaVersion may sit on the proxy or on the servers. The proxy tells each server which players have a client older than
+1.21.6, and those wait frozen and type `/register` or `/login` instead of reading the dialog. Update the proxy jar and
+the Paper jars together: a server still on 0.0.2 refuses those players when the proxy is newer.
+
 ## Routing, on the proxy
 
 | Key | Default | Meaning |
@@ -49,7 +53,14 @@ With an empty `uri` the proxy alone holds the logins and each server reads the d
 | Value | The player waits |
 |---|---|
 | `server` (default) | At the dialog or frozen world of the server they join, so every server behind the proxy must run uxmAuth |
-| `limbo` | In a world built inside the proxy that no server sees, typing `/login` or `/register`. Needs LimboAPI 1.1 or 2 |
+| `limbo` | In a world built inside the proxy that no server sees, typing `/login` or `/register`. Needs LimboAPI 1.1 or newer |
+
+LimboAPI 1.2.0 does not start on Velocity 4.4; take the
+[development build](https://github.com/Elytrium/LimboAPI/releases/tag/dev-build) there until the next release. `wait-in` is
+read at the start, so restart the proxy after changing it.
+
+With ViaVersion on the proxy, set `compatibility-mode: true` in `plugins/limboapi/config.yml`. Without it a player stays in
+the waiting world after logging in.
 
 `limbo-file` (`limbo.schem`) names a schematic in the data folder the world is built from; without it the player stands
 on a small platform at `limbo-spawn` (`[0.5, 100, 0.5]`). A proxy asked for its own world that cannot build it refuses
