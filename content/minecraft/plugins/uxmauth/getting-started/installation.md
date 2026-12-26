@@ -15,7 +15,10 @@ and 0.1.0 itself reads English and Turkish.
 | One server | `uxmAuth-paper-<version>.jar` | The server's `plugins/` |
 | A network | `uxmAuth-velocity-<version>.jar` and `uxmAuth-paper-<version>.jar` | The proxy, and every server behind it; see [A network](../features/network.md) |
 
-uxmLib and every JDBC driver are inside each jar.
+On its first start each jar downloads the libraries it needs from Maven Central, so that start needs the internet. A
+Paper server keeps them in its `libraries/` folder. The proxy keeps them in `plugins/uxmauth/libraries/`, downloads only
+the driver of the database it uses and the Redis client when `network.redis.uri` is set, and checks each file. A proxy
+without internet refuses every login and names the file; put it in that folder yourself.
 
 ## Requirements
 
