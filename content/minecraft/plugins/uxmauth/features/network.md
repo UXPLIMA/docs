@@ -59,6 +59,9 @@ LimboAPI 1.2.0 does not start on Velocity 4.4; take the
 [development build](https://github.com/Elytrium/LimboAPI/releases/tag/dev-build) there until the next release. `wait-in` is
 read at the start, so restart the proxy after changing it.
 
+With ViaVersion on the proxy, set `compatibility-mode: true` in `plugins/limboapi/config.yml`. Without it a player stays in
+the waiting world after logging in.
+
 `limbo-file` (`limbo.schem`) names a schematic in the data folder the world is built from; without it the player stands
 on a small platform at `limbo-spawn` (`[0.5, 100, 0.5]`). A proxy asked for its own world that cannot build it refuses
 every login and says why: a server without uxmAuth would let a waiting player straight in. With the proxy's world, a
