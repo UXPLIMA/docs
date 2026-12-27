@@ -5,9 +5,7 @@ description: Requirements, the plugins it can use, the first start, and the file
 icon: download
 ---
 
-uxmHubPvP is one jar with uxmLib inside it. Put it in `plugins/` and start: the lobby can fight at once. This manual
-describes uxmHubPvP after 0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next release, and
-0.1.0 itself reads English and Turkish.
+uxmHubPvP is one jar with uxmLib inside it. Put it in `plugins/` and start: the lobby can fight at once.
 
 ## Requirements
 

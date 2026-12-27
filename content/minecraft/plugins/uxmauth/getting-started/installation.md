@@ -5,9 +5,6 @@ description: The jars, requirements, the first start, the files that appear, a s
 icon: download
 ---
 
-This manual describes uxmAuth after 0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next release,
-and 0.1.0 itself reads English and Turkish.
-
 ## The jars
 
 | Setup | Jar | Where |

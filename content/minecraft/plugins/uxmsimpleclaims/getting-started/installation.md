@@ -5,9 +5,6 @@ description: Requirements, optional plugins, the files, updating and checking th
 icon: download
 ---
 
-This manual describes uxmSimpleClaims after 0.0.1: German, Spanish, French, Portuguese and Russian arrive with the
-next release, and 0.0.1 itself reads English and Turkish.
-
 ## Requirements
 
 | Requirement | Detail |

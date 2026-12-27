@@ -6,8 +6,6 @@ icon: download
 ---
 
 uxmTeleportBow is one jar with uxmLib inside it. Put it in `plugins/` and start: every player who joins gets the bow.
-This manual describes uxmTeleportBow after 0.0.2: German, Spanish, French, Portuguese and Russian arrive with the next
-release, and 0.0.2 itself reads English and Turkish.
 
 ## Requirements
 

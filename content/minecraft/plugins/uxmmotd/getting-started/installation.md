@@ -5,9 +5,6 @@ description: Which jar goes where, requirements, the files that appear, updating
 icon: download
 ---
 
-This manual describes uxmMOTD after 0.0.2: German, Spanish, French, Portuguese and Russian arrive with the next release,
-and 0.0.2 itself reads English and Turkish.
-
 ## Which jar
 
 | Setup | Jar | Where |

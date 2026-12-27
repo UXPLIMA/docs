@@ -5,9 +5,6 @@ description: Requirements, the first start, the plot world, the files, updating 
 icon: download
 ---
 
-This manual describes uxmPlots after 0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next
-release, and 0.1.0 itself reads English and Turkish.
-
 ## Requirements
 
 | Requirement | Detail |

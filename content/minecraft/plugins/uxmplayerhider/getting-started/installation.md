@@ -6,8 +6,6 @@ icon: download
 ---
 
 uxmPlayerHider is one jar with uxmLib inside it. Put it in `plugins/` and start: every player who joins gets the tool.
-This manual describes uxmPlayerHider after 0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next
-release, and 0.1.0 itself reads English and Turkish.
 
 ## Requirements
 

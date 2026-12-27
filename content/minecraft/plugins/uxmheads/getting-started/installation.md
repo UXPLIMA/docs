@@ -6,8 +6,7 @@ icon: download
 ---
 
 uxmHeads is one jar with uxmLib inside it. Put `uxmHeads-<version>.jar` in `plugins/` and start the server: joining
-players get the welcome at once. This manual describes uxmHeads after 0.0.2: German, Spanish, French, Portuguese and
-Russian arrive with the next release, and 0.0.2 itself reads English and Turkish.
+players get the welcome at once.
 
 ## Requirements
 

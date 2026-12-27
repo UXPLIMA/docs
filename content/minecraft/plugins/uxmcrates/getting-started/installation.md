@@ -6,9 +6,7 @@ icon: download
 ---
 
 uxmCrates is one jar with uxmLib inside it. Put it in `plugins/` and start: the two example crates, their keys, a
-shared reward, an envoy and fourteen reveals are written for you. This manual describes uxmCrates after 0.1.0:
-German, Spanish, French, Portuguese and Russian arrive with the next release, and 0.1.0 itself reads English and
-Turkish.
+shared reward, an envoy and fourteen reveals are written for you.
 
 ## Requirements
 

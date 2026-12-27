@@ -5,9 +5,6 @@ description: Requirements, the optional plugins, the first start, the files that
 icon: download
 ---
 
-This manual describes uxmAuction after 0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next
-release, and 0.1.0 itself reads English and Turkish.
-
 ## Requirements
 
 | Requirement | Detail |
@@ -16,7 +13,7 @@ release, and 0.1.0 itself reads English and Turkish.
 | Server | Paper 26.2 or newer, or Folia; money work runs off the main threads, items and experience on the thread that owns the player |
 | Database | None for one server: SQLite is built in. MySQL, MariaDB or PostgreSQL for a network |
 
-The database drivers are downloaded on the first start, so the first start needs internet access.
+The database drivers and the Redis client are downloaded on the first start, so the first start needs internet access.
 
 ## Optional plugins
 
