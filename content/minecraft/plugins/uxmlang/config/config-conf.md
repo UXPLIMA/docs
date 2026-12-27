@@ -30,7 +30,7 @@ icon: file-cog
 
 | Key | Default | Meaning |
 |---|---|---|
-| `transport` | `"none"` | `none` or `redis`; the client is downloaded on the first start |
+| `transport` | `"none"` | `none` or `redis`; the driver is in the jar |
 | `server-name` | `""` | This server's id on the channel; empty makes a new one on every start |
 | `redis.host` | `"127.0.0.1"` | |
 | `redis.port` | `6379` | |

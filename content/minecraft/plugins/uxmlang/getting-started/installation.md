@@ -12,9 +12,9 @@ icon: download
 | Java | 25 or newer |
 | Server | Paper 26.2 or newer, or Folia; any fork of Paper |
 | Database | None for one server: SQLite is built in. MySQL, MariaDB or PostgreSQL to share choices across a network |
-| Redis | Only for instant changes across a network |
+| Redis | Only for instant changes across a network; the driver is in the jar |
 
-The database drivers and the Redis client are downloaded on the first start, so the first start needs internet access.
+The database drivers are downloaded on the first start, so the first start needs internet access.
 
 ## Optional plugins
 

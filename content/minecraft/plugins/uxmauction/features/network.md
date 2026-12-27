@@ -13,7 +13,7 @@ another.
 |---|---|
 | `none` | One server |
 | `sql` | Polls the shared database every `poll-every` (1s); needs nothing else |
-| `redis` | Tells the other servers the moment something changes; needs a Redis server. Its client is downloaded on the first start |
+| `redis` | Tells the other servers the moment something changes; needs a Redis server. The driver is in the jar |
 
 A message carries no item and no money: it says which row is old news, and the server that reads it goes to the
 database. A lost message costs a window one refresh.

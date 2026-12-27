@@ -13,7 +13,7 @@ icon: download
 | Server | Paper 26.2 or newer, or Folia; money work runs off the main threads, items and experience on the thread that owns the player |
 | Database | None for one server: SQLite is built in. MySQL, MariaDB or PostgreSQL for a network |
 
-The database drivers and the Redis client are downloaded on the first start, so the first start needs internet access.
+The database drivers are downloaded on the first start, so the first start needs internet access.
 
 ## Optional plugins
 

@@ -15,8 +15,8 @@ This manual describes uxmSkyblock 0.0.1, the first release under UXPLIMA.
 | Server | Paper 26.2 or newer, or Folia |
 | Economy | Vault or VaultUnlocked with an economy plugin, for the bank, upgrades, the shop and upkeep |
 
-uxmLib is shaded into the jar. The MariaDB and PostgreSQL drivers, the Redis client and the web server behind the REST
-API are fetched into the server's libraries folder the first time the plugin loads, so that start needs internet access.
+uxmLib is shaded into the jar. The MariaDB and PostgreSQL drivers and the web server behind the REST API are fetched
+into the server's libraries folder the first time the plugin loads, so that start needs internet access.
 
 ## Optional plugins
 
