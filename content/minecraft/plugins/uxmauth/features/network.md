@@ -24,6 +24,17 @@ signature, so a player who reaches it some other way is asked for the password a
 
 Leave `network.enabled` off on a server that stands alone.
 
+A server that asks for the password again after a login at the proxy does not take the proxy's claim. Check that
+`network.enabled` is on there, that `server-name` is its exact name in `velocity.toml`, that `secret` is the proxy's,
+and that the clocks of both machines agree.
+
+### Only on the proxy
+
+With `wait-in = limbo` the proxy alone can guard a network, and no server behind it needs the Paper jar. It asks for
+`/register` and `/login` and nothing more. The other commands, such as `/2fa`, `/email`, `/changepassword` and
+`/uxmauth`, the menus, `screens.conf` and the `uxmauth.*` permissions belong to the Paper jar, so put it on the
+servers to have them.
+
 ViaVersion may sit on the proxy or on the servers. The proxy tells each server which players have a client older than
 1.21.6, and those wait frozen and type `/register` or `/login` instead of reading the dialog. Update the proxy jar and
 the Paper jars together: a server still on 0.0.2 refuses those players when the proxy is newer.
@@ -66,6 +77,9 @@ the waiting world after logging in.
 on a small platform at `limbo-spawn` (`[0.5, 100, 0.5]`). A proxy asked for its own world that cannot build it refuses
 every login and says why: a server without uxmAuth would let a waiting player straight in. With the proxy's world, a
 player who has not logged in reaches no server.
+
+From 0.0.4 on, `hold.movement` in the proxy's `config.conf` keeps the player on `limbo-spawn`. The other `hold`
+switches work on the servers only.
 
 ## Across the network
 
