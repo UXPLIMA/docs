@@ -11,22 +11,24 @@ signature, so a player who reaches it some other way is asked for the password a
 
 ## Setting it up
 
-1. Put the Velocity jar on the proxy and the Paper jar on every server. The proxy reads the same `config.conf`,
-   `ownership.conf` and `network.conf`, so the files can be copied to every machine. It uses `language`, `storage`,
-   `premium`, `ownership` and `network`; when players wait in its own world also `names`, `passwords`, `hashing`, `lane`
-   and `timeouts`, and the words of `/login` and `/register` from `commands.conf`.
+The proxy and its servers use Velocity's modern forwarding: `player-info-forwarding-mode = "modern"` in `velocity.toml`,
+and `proxies.velocity` with the same secret in every server's `config/paper-global.yml`.
+
+1. Put the Velocity jar on the proxy and the Paper jar on every server.
 2. Point `storage.jdbc-url` of the proxy and every server at one MySQL, MariaDB or PostgreSQL database.
-3. Start the proxy. With `network.secret` empty it makes one and writes it to `network-secret.txt` in its data folder,
-   readable by its owner only, and says where in its console.
-4. Copy that secret into `network.secret` on every server, set `network.enabled = true` and `network.server-name` to the
-   server's name in the proxy's list. Keep the secret private: whoever has it can log anybody in. A server with the
-   network on and no secret refuses to start.
+3. Restart the proxy and every server.
 
-Leave `network.enabled` off on a server that stands alone.
+There is nothing else to fill in. `/uxmauth doctor` on a server shows whether the network is on and what the proxy
+calls that server. When a server asks for the password again after a login at the proxy, `/uxmauth doctor` and the
+console of that server name the setting to change.
 
-A server that asks for the password again after a login at the proxy does not take the proxy's claim. Check that
-`network.enabled` is on there, that `server-name` is its exact name in `velocity.toml`, that `secret` is the proxy's,
-and that the clocks of both machines agree.
+The proxy reads the same `config.conf`, `ownership.conf` and `network.conf`, so the files can be copied to every
+machine. It uses `language`, `storage`, `premium`, `ownership` and `network`; when players wait in its own world also
+`names`, `passwords`, `hashing`, `lane` and `timeouts`, and the words of `/login` and `/register` from `commands.conf`.
+
+ViaVersion may sit on the proxy or on the servers. The proxy tells each server which players have a client older than
+1.21.6, and those wait frozen and type `/register` or `/login` instead of reading the dialog. Update the proxy jar and
+the Paper jars together: a server still on 0.0.2 refuses those players when the proxy is newer.
 
 ### Only on the proxy
 
@@ -35,9 +37,23 @@ With `wait-in = limbo` the proxy alone can guard a network, and no server behind
 `/uxmauth`, the menus, `screens.conf` and the `uxmauth.*` permissions belong to the Paper jar, so put it on the
 servers to have them.
 
-ViaVersion may sit on the proxy or on the servers. The proxy tells each server which players have a client older than
-1.21.6, and those wait frozen and type `/register` or `/login` instead of reading the dialog. Update the proxy jar and
-the Paper jars together: a server still on 0.0.2 refuses those players when the proxy is newer.
+### By hand
+
+| Key | Empty or `auto` | Written |
+|---|---|---|
+| `enabled` | A server joins behind modern forwarding, or once a secret is written | `true` always joins, `false` never does |
+| `secret` | Made on each side from Velocity's forwarding secret, which has to be 12 characters or longer | Used as it is, 32 characters or longer; the same on the proxy and every server |
+| `server-name` | The name the proxy calls this server by | The server refuses a claim written for another name; `effects.servers` needs it |
+
+This is how it works from 0.0.4 on. Up to 0.0.3 every server needs all three written.
+
+Without modern forwarding the proxy makes a secret on its first start and writes it to `network-secret.txt` in its data
+folder. Copy it into `network.secret` on every server. A proxy that already has that file keeps using it, so its servers
+need it too.
+
+Whoever has the secret can log anybody in, and so can whoever has the forwarding secret while `secret` is empty: keep
+both private. The secret also seals the authenticator app secrets of the players. After a change of the one in use,
+players with the app have to be reset with `/uxmauth disable2fa`.
 
 ## Routing, on the proxy
 

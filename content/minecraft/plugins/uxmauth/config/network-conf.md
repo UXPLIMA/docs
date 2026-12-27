@@ -7,7 +7,7 @@ icon: network
 
 ```hocon
 network {
-  enabled = false
+  enabled = auto
   server-name = ""
   secret = ""
   claim-seconds = 30
