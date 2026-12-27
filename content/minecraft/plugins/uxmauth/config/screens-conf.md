@@ -5,6 +5,8 @@ description: The waiting room keys and the label keys of every dialog.
 icon: app-window
 ---
 
+This file is on the Paper servers only. The Velocity proxy has none.
+
 | Key | Default | Meaning |
 |---|---|---|
 | `waiting-room` | `"dialog"` | `dialog`, `frozen` or `login-world` |
