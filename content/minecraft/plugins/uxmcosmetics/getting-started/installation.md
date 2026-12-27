@@ -6,9 +6,7 @@ icon: download
 ---
 
 uxmCosmetics is one jar with uxmLib inside it. Put it in `plugins/` and start: the wardrobe opens, the shipped prices
-are in experience points, so buying works with nothing else installed. This manual describes uxmCosmetics after
-0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next release, and 0.1.0 itself reads English
-and Turkish.
+are in experience points, so buying works with nothing else installed.
 
 ## Requirements
 

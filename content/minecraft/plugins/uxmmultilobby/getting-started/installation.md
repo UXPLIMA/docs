@@ -5,9 +5,6 @@ description: Requirements, the proxy setting, the files that appear, updating an
 icon: download
 ---
 
-This manual describes uxmMultiLobby after 0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next
-release, and 0.1.0 itself reads English and Turkish.
-
 ## Requirements
 
 | Requirement | Detail |

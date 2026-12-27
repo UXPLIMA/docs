@@ -5,9 +5,7 @@ description: Requirements, the optional plugins, the first start, the files that
 icon: download
 ---
 
-uxmChat is one jar with uxmLib inside it, plus two optional jars: one for the Velocity proxy and one for Discord. This
-manual describes uxmChat after 0.2.0: German, Spanish, French, Portuguese and Russian arrive with the next release,
-and 0.2.0 itself reads English and Turkish.
+uxmChat is one jar with uxmLib inside it, plus two optional jars: one for the Velocity proxy and one for Discord.
 
 ## Requirements
 

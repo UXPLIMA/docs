@@ -5,8 +5,7 @@ description: Requirements, the first start, the files that appear, and checking 
 icon: download
 ---
 
-uxmBackup is one jar with uxmLib inside it. This manual describes uxmBackup after 0.1.0: German, Spanish, French,
-Portuguese and Russian arrive with the next release, and 0.1.0 itself reads English and Turkish.
+uxmBackup is one jar with uxmLib inside it.
 
 ## Requirements
 

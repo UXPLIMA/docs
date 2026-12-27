@@ -5,9 +5,6 @@ description: The jars, requirements, the first start, the files that appear, a s
 icon: download
 ---
 
-This manual describes uxmAuth after 0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next release,
-and 0.1.0 itself reads English and Turkish.
-
 ## The jars
 
 | Setup | Jar | Where |
@@ -17,7 +14,7 @@ and 0.1.0 itself reads English and Turkish.
 
 On its first start each jar downloads the libraries it needs from Maven Central, so that start needs the internet. A
 Paper server keeps them in its `libraries/` folder. The proxy keeps them in `plugins/uxmauth/libraries/`, downloads only
-the driver of the database it uses and the Redis client when `network.redis.uri` is set, and checks each file. A proxy
+the driver of the database it uses and what Redis needs when `network.redis.uri` is set, and checks each file. A proxy
 without internet refuses every login and names the file; put it in that folder yourself.
 
 ## Requirements

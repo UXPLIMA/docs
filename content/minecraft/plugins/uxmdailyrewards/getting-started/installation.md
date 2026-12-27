@@ -6,8 +6,6 @@ icon: download
 ---
 
 uxmDailyRewards is one jar with uxmLib inside it. Put it in `plugins/` and start: the 28 shipped days work at once.
-This manual describes uxmDailyRewards after 0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next
-release, and 0.1.0 itself reads English and Turkish.
 
 ## Requirements
 

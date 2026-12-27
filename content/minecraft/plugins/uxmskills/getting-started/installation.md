@@ -5,9 +5,6 @@ description: Requirements, optional plugins, the files, updating and checking th
 icon: download
 ---
 
-This manual describes uxmSkills after 0.1.0: German, Spanish, French, Portuguese and Russian arrive with the next
-release, and 0.1.0 itself reads English and Turkish.
-
 ## Requirements
 
 | Requirement | Detail |

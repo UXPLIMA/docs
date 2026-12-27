@@ -5,9 +5,7 @@ description: Requirements, the first start, and the files that appear.
 icon: download
 ---
 
-uxmJumpPads is one jar with uxmLib inside it. Put it in `plugins/` and start: the two shipped pads work at once. This
-manual describes uxmJumpPads after 0.0.1: German, Spanish, French, Portuguese and Russian arrive with the next
-release, and 0.0.1 itself reads English and Turkish.
+uxmJumpPads is one jar with uxmLib inside it. Put it in `plugins/` and start: the two shipped pads work at once.
 
 ## Requirements
 
